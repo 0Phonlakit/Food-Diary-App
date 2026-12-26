@@ -78,7 +78,11 @@ Open the profile tab, enter the server address (`https://your-service.onrender.c
 
 ### 4. Build an Android APK
 
-A ready-made APK is on the [Releases](https://github.com/0Phonlakit/Food-Diary-App/releases) page. It contains mock data. To build your own:
+A ready-made APK is on the [Releases](https://github.com/0Phonlakit/Food-Diary-App/releases) page. It contains mock data.
+
+**With GitHub Actions (no Expo account).** The [Android APK workflow](.github/workflows/android-apk.yml) builds and publishes a release when app files change on `main`, or from **Actions > Android APK > Run workflow**. In a fork, enable Actions first. The APK is signed with the public debug key: fine for your own phone, not for a store. An APK signed with another key cannot update it; uninstall first, which deletes the saved diary.
+
+**With EAS Build.**
 
 ```bash
 npx eas-cli@latest login
