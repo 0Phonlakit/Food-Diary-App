@@ -1,0 +1,13 @@
+{
+  "name": "food-scan-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node main.ts",
+    "test": "node --test \"tests/*.test.ts\""
+  }
+}
