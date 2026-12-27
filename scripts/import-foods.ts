@@ -25,6 +25,9 @@ const RECORDS: Record<string, string> = {
   tofu: 'i376', cabbage: 'i479', morning_glory: 'i508', eggplant: 'a04174', papaya: 'a04188',
   potato: 'i1928', mango: 'i765', banana: 'a05015', coconut_milk: 'i1348', oil: 'i1364', sugar: 'i1391',
   fish_sauce: 'i291', sauce: 'i261', peanut: 'i345', flour: 'i193',
+  egg_white: 'i1267', egg_yolk: 'i1269', squid: 'i1146', ivy_gourd: 'i503', kale: 'i492', pumpkin: 'i562',
+  carrot: 'i429', broccoli: 'i458', cabbage_head: 'i409', cucumber: 'i441', tomato: 'i571', bitter_gourd: 'i584',
+  corn: 'i144', bean_sprout: 'i446', mushroom: 'i650', shiitake: 'i659', enoki: 'i628',
 };
 
 const INMU_ROWS: Record<keyof Nutrients, string[]> = {
