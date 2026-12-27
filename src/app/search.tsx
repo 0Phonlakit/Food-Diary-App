@@ -1,13 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
-import { originLabel, searchFoods } from '../domain/foods';
+import { composeFood } from '../domain/compose';
+import { normalize, originLabel, searchFoods } from '../domain/foods';
 import { Card, Field, fmt, Row, Screen, T, C } from '../ui/kit';
 
 export default function Search() {
   const { meal } = useLocalSearchParams<{ meal?: string }>();
   const [query, setQuery] = useState('');
-  const results = searchFoods(query);
+  const matches = searchFoods(query);
+  const typed = matches.some((f) => normalize(f.name) === normalize(query)) ? null : composeFood(query);
+  const results = typed ? [typed, ...matches] : matches;
   return (
     <Screen title="ค้นหาอาหาร" back>
       <Field label="ชื่ออาหาร" value={query} onChangeText={setQuery} placeholder="เช่น ข้าว, ผัดไทย" autoFocus />

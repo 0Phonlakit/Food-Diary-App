@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useStore } from '../data/store';
+import { composedNote } from '../domain/compose';
 import { searchFoods, type Food } from '../domain/foods';
 import { scale, sum } from '../domain/nutrients';
 import { parseMeal } from '../domain/parse';
@@ -15,7 +16,7 @@ type Draft = {
   name: string;
   food: Food | null;
   grams: string;
-  exact: boolean;
+  composed: boolean;
   split: string[] | null;
   query: string | null;
 };
@@ -39,7 +40,7 @@ export default function Multi() {
         name: i.name,
         food: i.food,
         grams: i.grams === null ? '' : String(i.grams),
-        exact: i.exact,
+        composed: i.composed,
         split: null,
         query: null,
       })),
@@ -89,7 +90,7 @@ export default function Multi() {
               sub={d.food ? `จาก “${d.name}”` : 'ไม่พบในฐานข้อมูล ค้นหารายการที่ใกล้เคียง'}
               right={<T bold>{item ? `${fmt(((item.food.per100.kcal ?? 0) * item.grams) / 100)} kcal` : '?'}</T>}
             />
-            {d.food && !d.exact ? <T size={12} color={C.warn}>ชื่อตรงบางส่วน กรุณาตรวจว่าเป็นรายการนี้</T> : null}
+            {d.food && d.composed ? <T size={12} color={C.warn}>{composedNote(d.food)}</T> : null}
             {searching ? (
               <>
                 <View style={{ flexDirection: 'row' }}>
@@ -99,7 +100,7 @@ export default function Multi() {
                   options={searchFoods(d.query || d.name.slice(0, 3)).slice(0, 6).map((f) => [f.id, f.name] as const)}
                   value={null}
                   onChange={(id) =>
-                    update(i, { food: searchFoods(d.query || d.name.slice(0, 3)).find((f) => f.id === id)!, exact: true, split: null, query: null })
+                    update(i, { food: searchFoods(d.query || d.name.slice(0, 3)).find((f) => f.id === id)!, composed: false, split: null, query: null })
                   }
                 />
               </>
