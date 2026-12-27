@@ -34,8 +34,9 @@ test('intake outside the weighing window is ignored', () => {
   assert.equal(adaptiveTdee([...old, ...recent], weights), 2350);
 });
 
-test('a prefix-only match is flagged for checking', () => {
-  const [exact, guess] = parseMeal('ข้าว 1 ทัพพี, ข้าวโพด 100 กรัม');
-  assert.equal(exact.exact, true);
-  assert.equal(guess.exact, false);
+test('a name that only starts like a known food is not taken for it', () => {
+  const [rice, corn, unknown] = parseMeal('ข้าว 1 ทัพพี, ข้าวโพด 100 กรัม, ข้าวแปลกมาก 100 กรัม');
+  assert.equal(rice.food?.id, 'rice');
+  assert.equal(corn.food?.id, 'corn');
+  assert.equal(unknown.food, null);
 });

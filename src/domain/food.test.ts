@@ -66,7 +66,7 @@ test('a dish without a record is calculated from its ingredients, and a custom s
 test('a broad name never silently picks a different preparation', () => {
   const [belly, dip, noodle, potato] = parseMeal('หมูสามชั้น 50 กรัม, น้ำจิ้ม 20 กรัม, บะหมี่ 100 กรัม, มันฝรั่ง 80 กรัม');
   assert.equal(belly.food?.id, 'pork_belly_boiled');
-  for (const item of [dip, noodle, potato]) assert.ok(!item.food || !item.exact, item.raw);
+  for (const item of [dip, noodle, potato]) assert.equal(item.food, null, item.raw);
 });
 
 test('days are grouped by local date', () => {

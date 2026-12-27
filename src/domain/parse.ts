@@ -1,6 +1,7 @@
+import { composeFood } from './compose.ts';
 import { FOODS, normalize, type Food } from './foods.ts';
 
-export type ParsedItem = { raw: string; name: string; food: Food | null; grams: number | null; exact: boolean };
+export type ParsedItem = { raw: string; name: string; food: Food | null; grams: number | null; composed: boolean };
 
 const UNIT_GRAMS: Record<string, number> = {
   กิโลกรัม: 1000,
@@ -28,20 +29,13 @@ const AMOUNT = new RegExp(
   'i',
 );
 
-function match(name: string): Food | null {
+// A record is used only for its own name; anything else is built from the typed words or left unmatched.
+function match(name: string): { food: Food | null; composed: boolean } {
   const q = normalize(name);
-  let best: Food | null = null;
-  let length = 0;
-  for (const food of FOODS) {
-    for (const alias of [food.name, ...food.aliases]) {
-      const a = normalize(alias);
-      if (a.length > length && q.startsWith(a)) {
-        best = food;
-        length = a.length;
-      }
-    }
-  }
-  return best;
+  const known = FOODS.find((f) => [f.name, ...f.aliases].some((a) => normalize(a) === q));
+  if (known) return { food: known, composed: false };
+  const food = composeFood(name);
+  return { food, composed: !!food };
 }
 
 export function parseMeal(text: string): ParsedItem[] {
@@ -52,17 +46,13 @@ export function parseMeal(text: string): ParsedItem[] {
     .map((raw) => {
       const found = AMOUNT.exec(raw);
       if (!found) {
-        const food = match(raw);
-        return { raw, name: raw, food, grams: food?.serving ?? null, exact: isExact(raw, food) };
+        const { food, composed } = match(raw);
+        return { raw, name: raw, food, grams: food?.serving ?? null, composed };
       }
       const [, name, amount, unit] = found;
-      const food = match(name);
+      const { food, composed } = match(name);
       const unitGrams = food?.units[unit] ?? UNIT_GRAMS[unit.toLowerCase()] ?? food?.serving;
       const grams = unitGrams === undefined ? null : Number(amount) * unitGrams;
-      return { raw, name, food, grams, exact: isExact(name, food) };
+      return { raw, name, food, grams, composed };
     });
-}
-
-function isExact(name: string, food: Food | null): boolean {
-  return !!food && [food.name, ...food.aliases].some((a) => normalize(a) === normalize(name));
 }

@@ -23,10 +23,10 @@ type Ingredient = [id: string, names: string, serving: number, units?: Record<st
 
 // Zeros the databases leave blank but composition guarantees.
 const PLANT = new Set(
-  'rice brown_rice sticky_rice rice_noodle khanom_jeen_noodle glass_noodle tofu cabbage morning_glory eggplant papaya potato mango banana coconut_milk oil sugar peanut flour'.split(' '),
+  'rice brown_rice sticky_rice rice_noodle khanom_jeen_noodle glass_noodle tofu cabbage morning_glory eggplant papaya potato mango banana coconut_milk oil sugar peanut flour ivy_gourd kale pumpkin carrot broccoli cabbage_head cucumber tomato bitter_gourd corn bean_sprout mushroom shiitake enoki'.split(' '),
 );
 const NO_FIBER = new Set(
-  'chicken_breast grilled_chicken_skinless chicken pork minced_pork pork_belly pork_belly_boiled red_pork pork_leg beef shrimp fish fish_ball egg blood_cake oil'.split(' '),
+  'chicken_breast grilled_chicken_skinless chicken pork minced_pork pork_belly pork_belly_boiled red_pork pork_leg beef shrimp fish fish_ball egg egg_white egg_yolk squid blood_cake oil'.split(' '),
 );
 
 // Only rows without an official record carry estimated values, per 100 g:
@@ -41,7 +41,7 @@ const INGREDIENTS: Ingredient[] = [
   ['egg_noodle', 'บะหมี่สด', 150],
   ['glass_noodle', 'วุ้นเส้น', 100],
   ['chicken_breast', 'อกไก่ต้ม (มีหนัง)|อกไก่ต้ม|อกไก่', 100],
-  ['grilled_chicken_skinless', 'ไก่ย่างไม่มีหนัง|ไก่ย่างลอกหนัง', 100],
+  ['grilled_chicken_skinless', 'ไก่ย่างไม่มีหนัง|ไก่ย่างไม่มีหนังไก่|ไก่ย่างลอกหนัง', 100],
   ['chicken', 'เนื้อไก่', 100],
   ['pork', 'เนื้อหมู', 100],
   ['minced_pork', 'หมูสับ', 50],
@@ -55,6 +55,24 @@ const INGREDIENTS: Ingredient[] = [
   ['fish_ball', 'ลูกชิ้น', 60, { ลูก: 10 }],
   ['egg', 'ไข่ต้ม|ไข่ไก่|ไข่', 50, { ฟอง: 50 }],
   ['blood_cake', 'เลือดหมู', 50],
+  ['egg_white', 'ไข่ขาว', 33, { ฟอง: 33 }],
+  ['egg_yolk', 'ไข่แดง', 17, { ฟอง: 17 }],
+  ['squid', 'ปลาหมึก', 80],
+  ['seaweed', 'สาหร่าย|สาหร่ายทะเล', 30, {}, [25, 3, 4, 0.2, 0.1, 0, 2, 150, 0]],
+  ['ivy_gourd', 'ตำลึง|ผักตำลึง', 80],
+  ['kale', 'คะน้า|ผักคะน้า', 80],
+  ['pumpkin', 'ฟักทอง', 100],
+  ['carrot', 'แครอท', 50],
+  ['broccoli', 'บรอกโคลี|บร็อคโคลี่', 80],
+  ['cabbage_head', 'กะหล่ำปลี', 80],
+  ['cucumber', 'แตงกวา', 80],
+  ['tomato', 'มะเขือเทศ', 60],
+  ['bitter_gourd', 'มะระ', 80],
+  ['corn', 'ข้าวโพด', 100],
+  ['bean_sprout', 'ถั่วงอก', 60],
+  ['mushroom', 'เห็ดฟาง|เห็ด', 80],
+  ['shiitake', 'เห็ดหอม', 50],
+  ['enoki', 'เห็ดเข็มทอง', 60],
   ['tofu', 'เต้าหู้ขาว|เต้าหู้', 80],
   ['cabbage', 'ผักกาดขาว', 100],
   ['vegetables', 'ผักรวม|ผัก', 80, {}, [30, 2, 6, 0.2, 0, 2.5, 2.5, 30, 0]],
@@ -78,7 +96,7 @@ type Dish = [id: string, names: string, english: string, serving: number, recipe
 
 // Recipe: "ingredient:percent" of the cooked weight.
 const DISHES: Dish[] = [
-  ['soup_cabbage_tofu_pork', 'ต้มจืดผักกาดขาวเต้าหู้หมูสับเลือดหมู|ต้มจืด', '', 250, 'cabbage:20 tofu:15 minced_pork:25 blood_cake:10 broth:27 fish_sauce:3'],
+  ['soup_cabbage_tofu_pork', 'ต้มจืดผักกาดขาวเต้าหู้หมูสับเลือดหมู|ต้มจืดผักกาดขาวใส่เต้าหู้ขาว หมูสับ และเลือดหมู|ต้มจืด', '', 250, 'cabbage:20 tofu:15 minced_pork:25 blood_cake:10 broth:27 fish_sauce:3'],
   ['pad_thai', 'ผัดไทย', 'pad thai', 300, 'rice_noodle:50 shrimp:10 egg:12 tofu:8 vegetables:10 peanut:3 sugar:3 oil:3 fish_sauce:1'],
   ['pad_see_ew', 'ผัดซีอิ๊ว', 'pad see ew', 300, 'rice_noodle:58 pork:14 egg:10 vegetables:12 oil:4 sauce:2'],
   ['pad_kee_mao', 'ผัดขี้เมา', 'pad kee mao', 300, 'rice_noodle:56 pork:18 vegetables:19 oil:4 sauce:3'],

@@ -1204,5 +1204,277 @@ export const OFFICIAL: Record<string, Official> = {
    "sodium": 275,
    "cholesterol": 0
   }
+ },
+ "egg_white": {
+  "source": "mock",
+  "code": "MOCK-076",
+  "name": "egg_white",
+  "per100": {
+   "kcal": 196,
+   "protein": 23.6,
+   "carb": 2.2,
+   "fat": 10.3,
+   "satFat": 3.6,
+   "sugar": 0.3,
+   "fiber": 0.1,
+   "sodium": 235,
+   "cholesterol": 44
+  }
+ },
+ "egg_yolk": {
+  "source": "mock",
+  "code": "MOCK-077",
+  "name": "egg_yolk",
+  "per100": {
+   "kcal": 163,
+   "protein": 20.5,
+   "carb": 2,
+   "fat": 8.1,
+   "satFat": 2.4,
+   "sugar": 0.3,
+   "fiber": 0.1,
+   "sodium": 298,
+   "cholesterol": 39
+  }
+ },
+ "squid": {
+  "source": "mock",
+  "code": "MOCK-078",
+  "name": "squid",
+  "per100": {
+   "kcal": 172,
+   "protein": 18.2,
+   "carb": 1.8,
+   "fat": 10.2,
+   "satFat": 3.4,
+   "sugar": 0.3,
+   "fiber": 0.1,
+   "sodium": 248,
+   "cholesterol": 43
+  }
+ },
+ "ivy_gourd": {
+  "source": "mock",
+  "code": "MOCK-079",
+  "name": "ivy_gourd",
+  "per100": {
+   "kcal": 26,
+   "protein": 2.4,
+   "carb": 4.1,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.7,
+   "fiber": 0.2,
+   "sodium": 277,
+   "cholesterol": 0
+  }
+ },
+ "kale": {
+  "source": "mock",
+  "code": "MOCK-080",
+  "name": "kale",
+  "per100": {
+   "kcal": 23,
+   "protein": 1.6,
+   "carb": 4.2,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.6,
+   "fiber": 0.2,
+   "sodium": 210,
+   "cholesterol": 0
+  }
+ },
+ "pumpkin": {
+  "source": "mock",
+  "code": "MOCK-081",
+  "name": "pumpkin",
+  "per100": {
+   "kcal": 33,
+   "protein": 2.4,
+   "carb": 5.8,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 1,
+   "fiber": 0.3,
+   "sodium": 233,
+   "cholesterol": 0
+  }
+ },
+ "carrot": {
+  "source": "mock",
+  "code": "MOCK-082",
+  "name": "carrot",
+  "per100": {
+   "kcal": 32,
+   "protein": 2.2,
+   "carb": 5.9,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.9,
+   "fiber": 0.3,
+   "sodium": 298,
+   "cholesterol": 0
+  }
+ },
+ "broccoli": {
+  "source": "mock",
+  "code": "MOCK-083",
+  "name": "broccoli",
+  "per100": {
+   "kcal": 29,
+   "protein": 1.8,
+   "carb": 5.4,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.9,
+   "fiber": 0.3,
+   "sodium": 262,
+   "cholesterol": 0
+  }
+ },
+ "cabbage_head": {
+  "source": "mock",
+  "code": "MOCK-084",
+  "name": "cabbage_head",
+  "per100": {
+   "kcal": 34,
+   "protein": 2.4,
+   "carb": 6,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.8,
+   "fiber": 0.3,
+   "sodium": 260,
+   "cholesterol": 0
+  }
+ },
+ "cucumber": {
+  "source": "mock",
+  "code": "MOCK-085",
+  "name": "cucumber",
+  "per100": {
+   "kcal": 32,
+   "protein": 2.2,
+   "carb": 5.7,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 1,
+   "fiber": 0.3,
+   "sodium": 264,
+   "cholesterol": 0
+  }
+ },
+ "tomato": {
+  "source": "mock",
+  "code": "MOCK-086",
+  "name": "tomato",
+  "per100": {
+   "kcal": 31,
+   "protein": 2,
+   "carb": 5.8,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.9,
+   "fiber": 0.3,
+   "sodium": 293,
+   "cholesterol": 0
+  }
+ },
+ "bitter_gourd": {
+  "source": "mock",
+  "code": "MOCK-087",
+  "name": "bitter_gourd",
+  "per100": {
+   "kcal": 31,
+   "protein": 1.9,
+   "carb": 5.8,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.9,
+   "fiber": 0.3,
+   "sodium": 291,
+   "cholesterol": 0
+  }
+ },
+ "corn": {
+  "source": "mock",
+  "code": "MOCK-088",
+  "name": "corn",
+  "per100": {
+   "kcal": 166,
+   "protein": 9.5,
+   "carb": 10.2,
+   "fat": 9.7,
+   "satFat": 2.4,
+   "sugar": 1.8,
+   "fiber": 0.5,
+   "sodium": 218,
+   "cholesterol": 0
+  }
+ },
+ "bean_sprout": {
+  "source": "mock",
+  "code": "MOCK-089",
+  "name": "bean_sprout",
+  "per100": {
+   "kcal": 29,
+   "protein": 2.1,
+   "carb": 5.2,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.8,
+   "fiber": 0.3,
+   "sodium": 277,
+   "cholesterol": 0
+  }
+ },
+ "mushroom": {
+  "source": "mock",
+  "code": "MOCK-090",
+  "name": "mushroom",
+  "per100": {
+   "kcal": 29,
+   "protein": 2.3,
+   "carb": 4.9,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.8,
+   "fiber": 0.3,
+   "sodium": 284,
+   "cholesterol": 0
+  }
+ },
+ "shiitake": {
+  "source": "mock",
+  "code": "MOCK-091",
+  "name": "shiitake",
+  "per100": {
+   "kcal": 32,
+   "protein": 2,
+   "carb": 6,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.9,
+   "fiber": 0.3,
+   "sodium": 292,
+   "cholesterol": 0
+  }
+ },
+ "enoki": {
+  "source": "mock",
+  "code": "MOCK-092",
+  "name": "enoki",
+  "per100": {
+   "kcal": 28,
+   "protein": 2.3,
+   "carb": 4.7,
+   "fat": 0,
+   "satFat": 0,
+   "sugar": 0.8,
+   "fiber": 0.2,
+   "sodium": 268,
+   "cholesterol": 0
+  }
  }
 };
